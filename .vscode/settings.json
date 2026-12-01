@@ -1,0 +1,5 @@
+{
+  "python.defaultInterpreterPath": "~/venvs/aidc/bin/python",
+  "jupyter.notebookFileRoot": "${workspaceFolder}/notebooks",
+  "files.exclude": { "**/__pycache__": true, "**/.ipynb_checkpoints": true }
+}

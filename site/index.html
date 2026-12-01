@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Data Centre Siting</title>
+<meta name="description" content="Where should the next AI data centre go? Grid carbon forecasts, siting ranking and AI growth scenarios.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' rx='6' fill='%231F7A4D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="#siting"><span class="dot"></span>AI Data Centre Siting</a>
+    <nav id="nav">
+      <a href="#siting">Siting</a>
+      <a href="#country">Country</a>
+      <a href="#scenarios">AI scenarios</a>
+      <a href="#ireland">Ireland</a>
+      <a href="#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ============================================ SITING -->
+  <section id="v-siting" class="view">
+    <h1>Where should the next AI data centre go?</h1>
+    <p class="lede">The same AI campus can emit many times more CO₂ depending on the grid it runs on. Set the size of the campus, and countries are ranked by forecast emissions for 2026–2030, grid pressure and forecast uncertainty.</p>
+    <div class="controls">
+      <label>IT load (MW) <input type="number" id="mw" min="5" max="2000" step="5" value="100"></label>
+      <label>PUE <input type="number" id="pue" min="1.05" max="2" step="0.05" value="1.2"></label>
+      <label>Utilisation (%) <input type="number" id="util" min="10" max="100" step="5" value="80"></label>
+      <label>Group <select id="clusterFilter"><option value="">All groups</option></select></label>
+      <label>Search <input type="search" id="search" placeholder="Country"></label>
+    </div>
+    <div class="stats" id="sitingStats"></div>
+    <div class="scroll"><table id="rankTable"></table></div>
+    <p class="hint">Score 0–100, higher is better: 70% emissions, 20% grid pressure, 10% forecast uncertainty. Location-based accounting with national grid averages. Countries with at least 20 TWh of demand only. Practical factors such as latency, land, water, connection queues and political risk are not scored.</p>
+  </section>
+
+  <!-- ============================================ COUNTRY -->
+  <section id="v-country" class="view" hidden>
+    <h1>Grid carbon intensity: history and forecast</h1>
+    <p class="lede">Actual carbon intensity of electricity from 2000 to 2024, and the machine-learning forecast to 2030 with an 80% interval.</p>
+    <div class="controls">
+      <label>Country <select id="countrySel"></select></label>
+      <label>Compare with <select id="compareSel"><option value="">None</option></select></label>
+    </div>
+    <div class="stats" id="countryStats"></div>
+    <div class="chart"><canvas id="countryChart"></canvas></div>
+  </section>
+
+  <!-- ============================================ SCENARIOS -->
+  <section id="v-scenarios" class="view" hidden>
+    <h1>AI growth and CO₂ in 2030</h1>
+    <p class="lede">The IEA's four scenarios for global data-centre electricity, and the CO₂ from the new demand depending on where it is built.</p>
+    <div class="two">
+      <div class="chart"><canvas id="scenChart"></canvas></div>
+      <div class="panel">
+        <label class="field">Scenario <select id="scenSel"></select></label>
+        <label class="field">Share of new AI demand built on clean grids: <b id="shareOut">50%</b>
+          <input type="range" id="shareClean" min="0" max="100" step="5" value="50"></label>
+        <div class="stats one" id="scenStats"></div>
+      </div>
+    </div>
+    <p class="hint">Current location mix: 45% United States, 25% China, 15% Europe, 15% rest of world (IEA 2024 shares), using each region's forecast 2030 carbon intensity. Clean grids: median of the "Clean & stable" group.</p>
+  </section>
+
+  <!-- ============================================ IRELAND -->
+  <section id="v-ireland" class="view" hidden>
+    <h1>Ireland: one grid, too many data centres?</h1>
+    <p class="lede">Data centres used 5% of Ireland's metered electricity in 2015 and 23% in 2025. Four growth models were trained on 2015–2022, tested on 2023–2024 and checked against the 2025 figure that was published later.</p>
+    <div class="stats" id="ieStats"></div>
+    <div class="two">
+      <div class="chart"><canvas id="ieChart"></canvas></div>
+      <div class="chart"><canvas id="ieShare"></canvas></div>
+    </div>
+    <div class="scroll"><table id="ieTable"></table></div>
+  </section>
+
+  <!-- ============================================ ABOUT -->
+  <section id="v-about" class="view" hidden>
+    <h1>About the model</h1>
+    <div class="prose">
+      <h3>Business problem</h3>
+      <p>AI is driving data-centre electricity demand from about 415 TWh in 2024 towards 945 TWh by 2030 (IEA Base Case). For a data-centre developer or investor, the question is where to build so that new capacity causes the least CO₂ without overloading a local grid.</p>
+      <h3>How it works</h3>
+      <ul>
+        <li><b>Data:</b> Our World in Data energy dataset (133 countries, 2000–2024, plus 2025 held out), IEA <i>Energy and AI</i> scenarios, and CSO Ireland data-centre electricity statistics.</li>
+        <li><b>Forecasting:</b> a model trained on how grids changed in the past predicts each country's carbon intensity 1–6 years ahead. It was compared with a no-change baseline, a straight-line trend, ridge regression and gradient boosting, using time-based splits only.</li>
+        <li><b>Clustering:</b> K-means groups countries by forecast intensity, low-carbon share, speed of change, demand growth and grid size.</li>
+        <li><b>Ranking:</b> campus electricity × forecast intensity for 2026–2030, combined with grid pressure and uncertainty.</li>
+      </ul>
+      <h3>Accuracy</h3>
+      <div class="scroll"><table id="perfTable"></table></div>
+      <h3>Limits</h3>
+      <ul>
+        <li>National averages hide regional grids (US states, Nordic price zones) and hour-by-hour variation.</li>
+        <li>Location-based accounting ignores power-purchase agreements and the extra (marginal) power plants a new load causes.</li>
+        <li>Water, land, latency, grid connection queues and political risk are outside the model.</li>
+        <li>IEA scenarios are uncertain; the years between published values are interpolated.</li>
+      </ul>
+      <p class="hint">Student project, BDA25701 Data Science Concepts. Data: Our World in Data (Ember, Energy Institute), IEA, CSO Ireland.</p>
+    </div>
+  </section>
+</main>
+<footer class="wrap foot">AI Data Centre Siting · research prototype · forecasts are estimates, not investment advice</footer>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

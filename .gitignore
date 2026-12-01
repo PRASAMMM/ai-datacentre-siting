@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+*.zip
+.vercel
+
+# assessment files: keep out of the public repo
+deliverables/
+BDA25701-*.pptx

@@ -1,0 +1,9 @@
+scenario,year,twh,source
+All,2024,415,IEA (2025) Energy and AI: ~415 TWh in 2024
+All,2025,485,IEA (2026) Key questions on energy and AI: 485 TWh in 2025
+Base,2030,945,IEA (2025) Energy and AI Base Case: ~945 TWh by 2030
+Base,2035,1200,IEA (2025) Energy and AI Base Case: ~1200 TWh by 2035
+Lift-Off,2035,1700,IEA (2025) Energy and AI Lift-Off Case: exceeding 1700 TWh in 2035
+High Efficiency,2035,970,IEA (2025) Energy and AI High Efficiency Case: ~970 TWh by 2035
+Headwinds,2030,700,IEA (2025) Energy and AI Headwinds Case: plateau around 700 TWh
+Headwinds,2035,700,IEA (2025) Energy and AI Headwinds Case: plateau around 700 TWh
