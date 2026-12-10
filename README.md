@@ -21,7 +21,7 @@ first five years without overloading the grid?
 | Clustering | K-means siting groups (silhouette), PCA view |
 | Scenarios | IEA Lift-Off, Base, High Efficiency and Headwinds paths; CO₂ in 2030 by siting strategy; campus siting score |
 | Case study | Ireland quarterly data-centre demand: four growth models, tested on 2023–24 and checked against 2025 |
-| Prototype | static website (Vercel) with siting calculator, country explorer, scenarios and Ireland pages |
+| Prototype | static website with siting calculator, country explorer, scenarios and Ireland pages |
 
 ## Project structure
 ```
@@ -41,7 +41,6 @@ pip install -r requirements.txt
 python src/export_site.py               # copy results into the website
 cd site && python3 -m http.server 8000  # preview at http://localhost:8000
 ```
-Deploy: import this GitHub repo on vercel.com with **Root Directory = `site`** (no build step).
 
 ## Data sources and licences
 * Our World in Data, *Energy dataset* (Ember; Energy Institute *Statistical Review of World Energy*), CC BY 4.0.
